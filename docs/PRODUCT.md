@@ -1,17 +1,21 @@
 # Product principles
 
-A client sends a repository and instructions. Software Factory runs a coding agent on a fresh machine, runs the checks an administrator chose, and opens a pull request only if they pass.
+A client sends a repository and instructions. Software Factory runs a coding agent on a fresh machine, runs the check command an administrator chose, and opens a pull request only if it passes and something changed.
+
+These principles describe Codex mode. The default `hello` mode only tests that a machine can start and receive its credentials: it runs no checks and opens no pull request.
 
 ## Principles
 
 1. **A person merges.** The service opens a pull request and never merges it.
 2. **Passing means the exact code passed.** The files are frozen before the checks run, and only that version is pushed.
-3. **Administrators choose the checks.** A task cannot pick or weaken them.
+3. **Administrators choose the check command.** A task cannot change the command. The agent can still edit the tests, scripts and settings that the command uses, so a pass is evidence for the reviewer, not proof.
 4. **Postgres is the truth.** The reconciler makes the cloud match the database, so a restart at any moment is safe.
-5. **Every machine ends.** Each task has a time limit, and its machine is removed however the task finishes.
-6. **Retries are safe.** The same idempotency key returns the same task.
+5. **Every machine ends.** Each task has a time limit. The reconciler removes the machine however the task finishes, and the machine shuts itself down at the limit if the reconciler is not running.
+6. **Retries are safe.** For one tenant, the same idempotency key with the same repository and instructions returns the same task. With different ones it returns `409`.
 7. **One client cannot affect another.** Limits are per tenant, and another tenant's task looks like it does not exist.
 8. **Stop when unsure.** A missing check, credential or heartbeat fails the task. It never counts as a pass.
+
+Cancelling stops a task, but one that is already publishing can still push its branch or open its pull request.
 
 ## Not goals
 
