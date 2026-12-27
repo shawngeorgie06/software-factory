@@ -12,7 +12,7 @@ These principles describe Codex mode. The default `hello` mode only tests that a
 4. **Postgres is the truth.** The reconciler makes the cloud match the database, so a restart at any moment is safe.
 5. **Every machine ends.** Each task has a time limit. The reconciler removes the machine however the task finishes, and the machine shuts itself down at the limit if the reconciler is not running.
 6. **Retries are safe.** For one tenant, the same idempotency key with the same repository and instructions returns the same task. With different ones it returns `409`.
-7. **One client cannot affect another.** Limits are per tenant, and another tenant's task looks like it does not exist.
+7. **Clients are kept apart.** Another tenant's task looks like it does not exist, and limits on waiting and active tasks are per tenant. Launch capacity is shared: each round starts a fixed number of tasks, oldest first among tenants under their limit, so a busy tenant can delay another's start.
 8. **Stop when unsure.** A missing check, credential or heartbeat fails the task. It never counts as a pass.
 
 Cancelling stops a task, but one that is already publishing can still push its branch or open its pull request.
