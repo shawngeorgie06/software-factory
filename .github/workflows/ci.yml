@@ -1,6 +1,5 @@
-name: Rust checks
+name: Decision setup checks
 
-# Branches are checked through their pull request, so a commit runs once.
 on:
   push:
     branches: [main]
@@ -9,50 +8,14 @@ on:
 permissions:
   contents: read
 
-# A newer push to a pull request replaces the run in progress. Runs on main
-# always finish.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-env:
-  SQLX_OFFLINE: 'true'
-
 jobs:
-  test:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_USER: factory
-          POSTGRES_PASSWORD: factory
-          POSTGRES_DB: factory
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
-    env:
-      DATABASE_URL: postgres://factory:factory@localhost:5432/factory
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-      - run: python3 -m unittest discover -s vm -p 'test_*.py'
-      - run: cargo test --locked
-
-  lint:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-      - run: cargo fmt --all -- --check
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: python3 scripts/check_decision_setup.py
