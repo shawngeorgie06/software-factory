@@ -19,3 +19,11 @@ cargo clippy --locked --all-targets -- -D warnings
 ```
 
 Tests must never call AWS, GitHub or a model provider. Use the existing fakes. This repository is public, so keep account ids and keys out of it.
+
+Before a design choice, or before deciding what to build, read:
+
+- `.agents/skills/design-principles/SKILL.md`
+- `.agents/skills/project-goals/SKILL.md`
+- `.agents/skills/empirical-research/SKILL.md`
+
+If those files do not answer the choice, ask Shawn once, and record the answer in the file it belongs to.
