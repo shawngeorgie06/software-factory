@@ -8,6 +8,10 @@ Before a design choice, or before deciding what to build, read:
 - `.agents/skills/project-goals/SKILL.md`
 - `.agents/skills/empirical-research/SKILL.md`
 
+Before reviewing a change, or before opening a pull request, read:
+
+- `.agents/skills/split/SKILL.md`
+
 If those files do not answer the choice, ask Shawn once, and record the answer in the file it belongs to.
 
 Before a pull request, run:
