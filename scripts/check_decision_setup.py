@@ -2,8 +2,9 @@
 """Check the remaining decision-setup rules that a script can enforce.
 
 This does not check whether an agent actually read the skill files, asked
-Shawn, followed a design principle, or had a change reviewed. Those stay
-in prose.
+Shawn, followed a design principle, had a change reviewed, whether a
+person merged, or whether a comparison of an old and new skill was run.
+Those stay in prose.
 """
 
 from __future__ import annotations
@@ -18,6 +19,8 @@ SKILL_FILES = (
     ".agents/skills/project-goals/SKILL.md",
     ".agents/skills/empirical-research/SKILL.md",
     ".agents/skills/split/SKILL.md",
+    ".agents/skills/land/SKILL.md",
+    ".agents/skills/improve/SKILL.md",
 )
 
 AGENTS_PATH = ROOT / "AGENTS.md"
