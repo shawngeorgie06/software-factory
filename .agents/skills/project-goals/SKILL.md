@@ -10,7 +10,7 @@ This repository holds the decision setup agents read before choosing and buildin
 ## Priorities
 
 1. A person merges. Opening a pull request is the finish line. Merging it is not the agent's job.
-2. Agents read the decision skills before a design choice or a decision about what to build, read the review skill before reviewing a change or opening a pull request, and read the landing skill before treating a pull request as ready to land.
+2. Agents read the decision skills before a design choice or a decision about what to build, read the review skill before reviewing a change or opening a pull request, read the landing skill before treating a pull request as ready to land, and read the improvement skill before changing a skill or keeping a new rule.
 3. If those files do not answer the choice, ask Shawn once, and record the answer in the file it belongs to.
 4. Keep the decision files present, and keep `AGENTS.md` pointing at them.
 5. This repository is public. Keep account ids and keys out of it.
